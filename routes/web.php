@@ -1,0 +1,10 @@
+<?php
+
+use App\Http\Controllers\AuthController;
+use Illuminate\Support\Facades\Route;
+
+Route::post('/login', [AuthController::class, 'login'])->name('login.store');
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+// Every other GET request is handled by the Vue Router SPA.
+Route::fallback(fn () => view('welcome'));
